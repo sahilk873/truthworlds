@@ -1,0 +1,5 @@
+include: _template
+task: truthworlds_inverse
+dataset_kwargs:
+  data_files:
+    test: data/eval/inverse.jsonl

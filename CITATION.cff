@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "TruthWorlds: is truth in language models a direction or a relation?"
+type: software
+authors:
+  - family-names: Kapadia
+    given-names: Sahil
+repository-code: https://github.com/sahilk873/truthworlds
+license: MIT
+version: 0.1.0

@@ -1,0 +1,5 @@
+include: _template
+task: truthworlds_prior_conflict
+dataset_kwargs:
+  data_files:
+    test: data/eval/prior_conflict.jsonl

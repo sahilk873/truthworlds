@@ -1,0 +1,21 @@
+# qwen25_0.5b after DPO. Everything but the adapter is identical, so `truthworlds compare` is like for like.
+name: qwen25_0.5b_dpo
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  adapter: adapters/qwen25_0.5b_dpo
+design:
+  domains: [color, location, job]
+  blocks_per_condition: 2
+  replicates: 4
+layers: [0, 4, 8, 12, 14, 16, 18, 20, 22, 23]
+batch_size: 64
+bootstrap: 500
+causal:
+  layers: [4, 12, 16, 20, 23]
+  pairs_per_kind: 2
+  max_blocks: 6
+  mediation_pairs: 32
+reliability:
+  blocks: 2
+  replicates: 2
+  probe_layer: 16

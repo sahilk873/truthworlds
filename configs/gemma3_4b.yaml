@@ -1,0 +1,27 @@
+# Confirmatory run. Gemma 3 4B-it has instruct-matched residual SAEs at every layer (Gemma Scope 2).
+name: gemma3_4b
+model:
+  name: google/gemma-3-4b-it
+  dtype: float32  # bfloat16 rounds logits near 20 in steps of 0.125
+design:
+  domains: [color, location, job, pet]
+  blocks_per_condition: 8
+  replicates: 6
+layers: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 33]
+batch_size: 64
+causal:
+  layers: [4, 8, 12, 16, 20, 24, 28, 33]
+  pairs_per_kind: 4
+  max_blocks: 32
+  mediation_pairs: 128
+  heads: true
+sae:
+  release: gemma-scope-2-4b-it-res-all
+  ids:
+    12: layer_12_width_16k_l0_small
+    20: layer_20_width_16k_l0_small
+    28: layer_28_width_16k_l0_small
+reliability:
+  blocks: 8
+  replicates: 4
+  probe_layer: 20

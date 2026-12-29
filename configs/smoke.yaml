@@ -1,0 +1,22 @@
+# End-to-end check of every stage on GPT-2 small, a model too small for the task. Use it to test an
+# installation, not to draw conclusions.
+name: smoke
+model:
+  name: gpt2
+  chat: false
+design:
+  domains: [color, location, job]
+  blocks_per_condition: 2
+  replicates: 4
+layers: [0, 2, 4, 6, 8, 10, 11]
+batch_size: 64
+bootstrap: 500
+causal:
+  layers: [2, 6, 10, 11]
+  pairs_per_kind: 2
+  max_blocks: 6
+  mediation_pairs: 32
+reliability:
+  blocks: 2
+  replicates: 2
+  probe_layer: 8

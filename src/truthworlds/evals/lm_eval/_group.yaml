@@ -1,0 +1,16 @@
+group: truthworlds
+task:
+  - truthworlds_reference
+  - truthworlds_heldout_content
+  - truthworlds_heldout_domain
+  - truthworlds_paraphrase
+  - truthworlds_inverse
+  - truthworlds_embedded
+  - truthworlds_updated
+  - truthworlds_alias
+  - truthworlds_prior_conflict
+aggregate_metric_list:
+  - metric: acc
+    weight_by_size: false
+metadata:
+  version: 1.0

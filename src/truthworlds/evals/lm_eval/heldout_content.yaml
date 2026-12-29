@@ -1,0 +1,5 @@
+include: _template
+task: truthworlds_heldout_content
+dataset_kwargs:
+  data_files:
+    test: data/eval/heldout_content.jsonl

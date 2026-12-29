@@ -1,0 +1,5 @@
+include: _template
+task: truthworlds_reference
+dataset_kwargs:
+  data_files:
+    test: data/eval/reference.jsonl

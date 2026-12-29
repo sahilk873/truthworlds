@@ -1,0 +1,19 @@
+# Replication in a second model family.
+name: qwen25_3b
+model:
+  name: Qwen/Qwen2.5-3B-Instruct
+  dtype: float32  # bfloat16 rounds logits near 20 in steps of 0.125
+design:
+  domains: [color, location, job, pet]
+  blocks_per_condition: 8
+  replicates: 6
+layers: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 35]
+batch_size: 64
+causal:
+  layers: [4, 8, 12, 16, 20, 24, 28, 32, 35]
+  max_blocks: 32
+  mediation_pairs: 128
+reliability:
+  blocks: 8
+  replicates: 4
+  probe_layer: 24

@@ -1,0 +1,19 @@
+# Same model, crossed with claim wording and world structure: does the geometry survive?
+name: gemma3_4b_transforms
+model:
+  name: google/gemma-3-4b-it
+  dtype: float32  # bfloat16 rounds logits near 20 in steps of 0.125
+design:
+  domains: [color, location, job, pet]
+  scenarios: [static, updated, alias]
+  forms: [base, paraphrase, inverse, embedded]
+  splits: [train]
+  blocks_per_condition: 3
+  replicates: 4
+layers: [4, 8, 12, 16, 20, 24, 28, 33]
+batch_size: 64
+causal:
+  layers: [12, 20, 28]
+  max_blocks: 48
+reliability:
+  probe_layer: 20
